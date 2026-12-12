@@ -1,6 +1,6 @@
 # Gestão de Processos de Financiamento
 
-**Classificação:** protótipo interno · **Branch principal:** `main`
+**Classificação:** protótipo interno · **Visibilidade recomendada:** privada · **Branch principal:** `main`
 
 ## Visão geral
 
