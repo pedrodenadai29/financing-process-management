@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financiamentos — Finame · Leasing · CDC</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splash-screen" class="splash" aria-hidden="true">
+    <div class="splash__inner">
+      <div class="splash__logo">
+        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56"><rect width="56" height="56" rx="16" fill="url(#splashGrad)" /><path d="M13 16h18M13 28h12M13 40h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="36" r="8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M37.5 36l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="splashGrad" x1="0" y1="0" x2="56" y2="56"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+      </div>
+      <h1 class="splash__name">Financiamentos</h1>
+      <p class="splash__sub">Finame · Leasing · CDC</p>
+      <div class="splash__bar"><div class="splash__progress" id="splash-progress"></div></div>
+      <p class="splash__status" id="splash-status">Inicializando sistema…</p>
+    </div>
+  </div>
+
+  <div id="modal-login" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-titulo" hidden>
+    <div class="modal-box modal-box--login">
+      <div class="login-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect width="48" height="48" rx="14" fill="url(#loginGrad)"/><path d="M11 14h16M11 24h10M11 34h18" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="36" cy="32" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M34 32l1.5 1.5L38 30" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="loginGrad" x1="0" y1="0" x2="48" y2="48"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+        <div><h1 class="login-brand" id="login-titulo">Financiamentos</h1><p class="login-brand-sub">Finame · Leasing · CDC</p></div>
+      </div>
+      <form id="form-login" novalidate>
+        <div class="login-fields">
+          <div class="field-group field-group--full"><label class="field-label" for="login-usuario">Usuário</label><div class="input-icon-wrap"><input class="field-input field-input--icon" type="text" id="login-usuario" name="usuario" placeholder="Digite seu usuário" autocomplete="username" maxlength="32" /></div></div>
+          <div class="field-group field-group--full"><label class="field-label" for="login-senha">Senha</label><div class="input-icon-wrap"><input class="field-input field-input--icon" type="password" id="login-senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" maxlength="32" /><button type="button" class="input-eye" id="btn-toggle-senha" aria-label="Mostrar senha"><i data-lucide="eye" id="eye-icon"></i></button></div></div>
+          <p class="login-error" id="login-error" hidden>Usuário ou senha incorretos.</p>
+          <button type="submit" class="btn btn-primary btn-login" id="btn-login-submit"><i data-lucide="log-in"></i> Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <a href="#main-content" class="skip-link">Ir para conteúdo principal</a>
+    <header class="topbar" role="banner">
+      <div class="topbar__brand">
+        <svg class="brand-logo" aria-label="Logo Financiamentos" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36"><rect width="36" height="36" rx="10" fill="url(#topbarGrad)"/><path d="M8 10h12M8 18h8M8 26h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="26" cy="24" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M24 24l1.5 1.5L28 22" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="topbarGrad" x1="0" y1="0" x2="36" y2="36"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+        <div class="brand-text"><span class="brand-name">Financiamentos</span><span class="brand-sub">Finame · Leasing · CDC</span></div>
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Alternar tema"><i data-lucide="sun"></i></button>
+        <button class="icon-btn" id="btn-relatorio" aria-label="Abrir relatório da diretoria"><i data-lucide="bar-chart-3"></i></button>
+        <div class="topbar__user" id="topbar-user"><span class="user-avatar" id="user-initials">AD</span><span class="user-name" id="user-display-name">Administrador</span><button class="icon-btn" id="btn-logout" title="Sair do sistema" aria-label="Sair"><i data-lucide="log-out"></i></button></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-wrapper">
+      <section id="view-consulta" class="view view--active" aria-label="Consulta de Processos">
+        <div class="view-header">
+          <div><h1 class="view-title">Processos de Financiamento</h1><p class="view-subtitle">Finame, Leasing e CDC — gerencie o ciclo de vida completo</p></div>
+          <div class="toolbar" role="toolbar" aria-label="Ações da listagem">
+            <button class="toolbar-btn" id="btn-filtrar" title="Filtrar"><i data-lucide="filter"></i><span>Filtrar</span></button>
+            <button class="toolbar-btn" id="btn-atualizar" title="Atualizar"><i data-lucide="refresh-cw"></i><span>Atualizar</span></button>
+            <button class="toolbar-btn" id="btn-imprimir" title="Imprimir"><i data-lucide="printer"></i><span>Imprimir</span></button>
+            <button class="toolbar-btn toolbar-btn--primary" id="btn-novo-processo" title="Novo Processo"><i data-lucide="plus"></i><span>Novo Processo</span></button>
+          </div>
+        </div>
+        <div id="painel-filtros" class="filter-panel" hidden>
+          <div class="filter-grid">
+            <div class="field-group"><label class="field-label" for="f-processo">Processo</label><input class="field-input" type="text" id="f-processo" placeholder="Ex: 67.763" maxlength="20" inputmode="numeric" /></div>
+            <div class="field-group"><label class="field-label" for="f-tipo">Tipo</label><select class="field-input" id="f-tipo"><option value="">Todos</option><option>Finame</option><option>Leasing</option><option>CDC</option></select></div>
+            <div class="field-group"><label class="field-label" for="f-cliente">Cliente</label><input class="field-input" type="text" id="f-cliente" placeholder="Nome ou código" maxlength="80" /></div>
+            <div class="field-group"><label class="field-label" for="f-banco">Banco</label><input class="field-input" type="text" id="f-banco" placeholder="Nome do banco" maxlength="80" /></div>
+            <div class="field-group"><label class="field-label" for="f-situacao">Situação</label><select class="field-input" id="f-situacao"><option value="">Todas</option><option>Início Processo</option><option>Em Andamento</option><option>Em Análise</option><option>Previsão do Pagamento</option><option>Processo Devolvido</option><option>Jurídico</option><option>Cancelado</option><option>Finalizado</option></select></div>
+            <div class="field-group field-group--actions"><button class="btn btn-primary" id="btn-aplicar-filtro"><i data-lucide="search"></i> Aplicar</button><button class="btn btn-ghost" id="btn-limpar-filtro">Limpar</button></div>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="table-scroll" role="region" aria-label="Tabela de processos" tabindex="0">
+            <table class="data-table" id="tabela-processos"><thead><tr><th scope="col" class="sortable" data-col="processo">Processo <i data-lucide="chevrons-up-down" class="sort-icon"></i></th><th scope="col" class="sortable" data-col="tipo">Tipo <i data-lucide="chevrons-up-down" class="sort-icon"></i></th><th scope="col">Código Cliente</th><th scope="col">Nome Cliente</th><th scope="col">Emissão NF</th><th scope="col" class="col-currency">Valor do Processo</th><th scope="col">PAC</th><th scope="col">Banco</th><th scope="col">Situação</th></tr></thead><tbody id="tbody-processos"></tbody></table>
+          </div>
+          <footer class="table-footer"><div class="legend" aria-label="Legenda de situações"><span class="legend-title">Situação:</span><span class="badge badge--inicio">Início</span><span class="badge badge--analise">Em Análise</span><span class="badge badge--previsao">Previsão Pagamento</span><span class="badge badge--devolvido">Devolvido</span><span class="badge badge--juridico">Jurídico</span><span class="badge badge--cancelado">Cancelado</span><span class="badge badge--finalizado">Finalizado</span></div><div class="pagination" role="navigation" aria-label="Paginação"><button class="pag-btn" id="btn-pag-prev" aria-label="Página anterior" disabled><i data-lucide="chevron-left"></i></button><span class="pag-info" id="pag-info">Página 1 de 1</span><button class="pag-btn" id="btn-pag-next" aria-label="Próxima página"><i data-lucide="chevron-right"></i></button></div></footer>
+        </div>
+      </section>
+
+      <section id="view-formulario" class="view" aria-label="Cadastro / Edição de Processo" hidden>
+        <nav class="breadcrumb" aria-label="Navegação estrutural"><button class="breadcrumb-back" id="btn-voltar-lista"><i data-lucide="arrow-left"></i> Voltar à listagem</button><span class="breadcrumb-sep" aria-hidden="true">/</span><span id="breadcrumb-processo">Novo Processo</span></nav>
+        <div class="form-header card"><div class="form-header__info"><div class="form-header__numero"><span class="field-label">Nº Processo</span><h2 id="display-numero-processo" class="processo-num">—</h2></div><div class="form-header__situacao"><span class="field-label">Situação Atual</span><span id="display-situacao" class="badge badge--inicio">1 – Início Processo</span></div></div><fieldset class="tipo-fieldset"><legend class="field-label">Tipo de Financiamento</legend><div class="radio-group"><label class="radio-label"><input type="radio" name="tipo" value="Finame" checked /><span>Finame</span></label><label class="radio-label"><input type="radio" name="tipo" value="Leasing" /><span>Leasing</span></label><label class="radio-label"><input type="radio" name="tipo" value="CDC" /><span>CDC</span></label></div></fieldset></div>
+        <form id="form-processo" class="card form-body" novalidate>
+          <div class="form-section"><h3 class="form-section__title">Datas e Valores</h3><div class="form-grid"><div class="field-group"><label class="field-label" for="data-processo">Data Processo</label><input class="field-input date-mask" type="text" id="data-processo" name="data_processo" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$" /></div><div class="field-group"><label class="field-label" for="data-prev-pagto">Data Previsão do Pagamento</label><input class="field-input date-mask" type="text" id="data-prev-pagto" name="data_prev_pagto" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$" /></div><div class="field-group"><label class="field-label" for="valor-processo">Valor do Processo</label><div class="input-prefix-wrap"><span class="input-prefix">R$</span><input class="field-input field-input--prefixed currency-mask" type="text" id="valor-processo" name="valor_processo" placeholder="0,00" inputmode="numeric" maxlength="20" /></div></div><div class="field-group"><label class="field-label" for="pac">PAC</label><input class="field-input text-mask" type="text" id="pac" name="pac" placeholder="Código PAC" maxlength="20" /></div></div></div>
+          <div class="form-section"><h3 class="form-section__title">Cliente</h3><div class="form-grid form-grid--cliente"><div class="field-group field-group--cod"><label class="field-label" for="cliente-cod">Código</label><input class="field-input cpf-cnpj-mask" type="text" id="cliente-cod" name="cliente_cod" placeholder="CPF ou CNPJ" maxlength="18" inputmode="numeric" /></div><div class="field-group field-group--nome"><label class="field-label" for="cliente-nome">Nome do Cliente</label><input class="field-input text-mask" type="text" id="cliente-nome" name="cliente_nome" placeholder="Razão social ou nome" maxlength="80" /></div><div class="field-group"><label class="field-label" for="responsavel">Responsável</label><input class="field-input text-mask" type="text" id="responsavel" name="responsavel" placeholder="Nome do responsável" maxlength="80" /></div></div></div>
+          <div class="form-section"><h3 class="form-section__title">Banco</h3><div class="form-grid form-grid--banco"><div class="field-group field-group--cod"><label class="field-label" for="banco-cod">Código</label><input class="field-input text-mask" type="text" id="banco-cod" name="banco_cod" placeholder="000" maxlength="10" inputmode="numeric" /></div><div class="field-group field-group--nome"><label class="field-label" for="banco-nome">Nome do Banco</label><input class="field-input text-mask" type="text" id="banco-nome" name="banco_nome" placeholder="Nome do banco" maxlength="80" /></div><div class="field-group"><label class="field-label" for="contato-banco">Contato no Banco</label><input class="field-input text-mask" type="text" id="contato-banco" name="contato_banco" placeholder="Nome do contato" maxlength="80" /></div><div class="field-group"><label class="field-label" for="tel-banco-1">Telefone 1</label><input class="field-input phone-mask" type="tel" id="tel-banco-1" name="tel_banco_1" placeholder="(00) 00000-0000" maxlength="15" inputmode="tel" /></div><div class="field-group"><label class="field-label" for="tel-banco-2">Telefone 2</label><input class="field-input phone-mask" type="tel" id="tel-banco-2" name="tel_banco_2" placeholder="(00) 00000-0000" maxlength="15" inputmode="tel" /></div></div></div>
+          <div class="form-section"><h3 class="form-section__title">Datas Complementares</h3><div class="form-grid"><div class="field-group"><label class="field-label" for="data-orcamento">Data Orçamento</label><input class="field-input date-mask" type="text" id="data-orcamento" name="data_orcamento" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$" /></div><div class="field-group"><label class="field-label" for="data-validade">Data Validade</label><input class="field-input date-mask" type="text" id="data-validade" name="data_validade" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$" /></div><div class="field-group"><label class="field-label" for="data-venc-nf">Vencimento Nota Fiscal</label><input class="field-input date-mask" type="text" id="data-venc-nf" name="data_venc_nf" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$" /></div><div class="field-group"><label class="field-label" for="data-venc-cnd">Vencimento CND</label><input class="field-input date-mask" type="text" id="data-venc-cnd" name="data_venc_cnd" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$" /></div></div></div>
+          <div class="form-section"><fieldset><legend class="form-section__title">Forma de Envio</legend><div class="radio-group"><label class="radio-label"><input type="radio" name="envio" value="Malote" checked /><span>Malote</span></label><label class="radio-label"><input type="radio" name="envio" value="Sedex" /><span>Sedex</span></label><label class="radio-label"><input type="radio" name="envio" value="Carta" /><span>Carta</span></label></div></fieldset></div>
+          <div class="form-save-bar"><button type="button" class="btn btn-ghost" id="btn-cancelar-form">Cancelar</button><button type="button" class="btn btn-primary" id="btn-salvar-processo"><i data-lucide="save"></i> Salvar Processo</button></div>
+        </form>
+        <div class="card tabs-card"><div class="tabs-nav" role="tablist" aria-label="Abas de detalhes"><button class="tab-btn tab-btn--active" id="tab-historico" role="tab" aria-selected="true" aria-controls="panel-historico"><i data-lucide="clock"></i> Histórico</button><button class="tab-btn" id="tab-notas" role="tab" aria-selected="false" aria-controls="panel-notas"><i data-lucide="file-text"></i> Notas Fiscais</button></div><div id="panel-historico" class="tab-panel tab-panel--active" role="tabpanel" aria-labelledby="tab-historico"><ul class="historico-list" id="lista-historico"></ul></div><div id="panel-notas" class="tab-panel" role="tabpanel" aria-labelledby="tab-notas" hidden><div class="notas-toolbar"><button class="btn btn-primary btn-sm" id="btn-incluir-nota"><i data-lucide="plus"></i> Incluir Nota</button></div><div class="table-scroll"><table class="data-table" id="tabela-notas"><thead><tr><th scope="col">Arquivo</th><th scope="col">Tipo</th><th scope="col">Tamanho</th><th scope="col">Data Inclusão</th><th scope="col" class="col-actions">Ações</th></tr></thead><tbody id="tbody-notas"></tbody></table></div></div></div>
+        <div class="action-bar" role="toolbar" aria-label="Ações do processo"><button class="action-btn action-btn--inicio" data-action="inicio"><i data-lucide="play"></i> Início</button><button class="action-btn action-btn--andamento" data-action="andamento"><i data-lucide="activity"></i> Andamento</button><button class="action-btn action-btn--analise" data-action="analise"><i data-lucide="search"></i> Análise</button><button class="action-btn action-btn--previsao" data-action="previsao"><i data-lucide="calendar-check"></i> Previsão</button><button class="action-btn action-btn--devolucao" data-action="devolucao"><i data-lucide="undo-2"></i> Devolução</button><button class="action-btn action-btn--juridico" data-action="juridico"><i data-lucide="scale"></i> Jurídico</button><button class="action-btn action-btn--cancela" data-action="cancela"><i data-lucide="x-circle"></i> Cancelar</button><button class="action-btn action-btn--finaliza" data-action="finaliza"><i data-lucide="check-circle-2"></i> Finalizar</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-nota" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-nota-titulo" hidden>
+    <div class="modal-box modal-box--sheet">
+      <header class="modal-header"><h2 class="modal-title" id="modal-nota-titulo">Inserir Nota Fiscal</h2><button class="icon-btn modal-close" id="btn-modal-fechar" aria-label="Fechar modal"><i data-lucide="x"></i></button></header>
+      <form id="form-nota" class="modal-body" novalidate>
+        <input type="hidden" id="nota-index" value="-1" />
+        <div class="form-grid">
+          <div class="field-group field-group--full"><label class="field-label" for="nota-arquivo">Arquivo da Nota Fiscal</label><div class="file-dropzone" id="nota-dropzone"><input class="field-input" type="file" id="nota-arquivo" accept=".pdf,.xml,.png,.jpg,.jpeg" /><p class="file-dropzone__hint">Arraste e solte o arquivo ou clique para selecionar.</p><div class="file-meta" id="nota-file-meta"></div></div></div>
+          <div class="field-group field-group--full"><label class="field-label" for="nota-estabelecimento">Estabelecimento</label><input class="field-input text-mask" type="text" id="nota-estabelecimento" name="estabelecimento" placeholder="Nome do estabelecimento" maxlength="80" required /></div>
+          <div class="field-group"><label class="field-label" for="nota-serie">Série</label><input class="field-input text-mask" type="text" id="nota-serie" name="serie" placeholder="Ex: A1" maxlength="5" required /></div>
+          <div class="field-group"><label class="field-label" for="nota-numero">Número da NF</label><input class="field-input text-mask" type="text" id="nota-numero" name="numero_nf" placeholder="Ex: 000123" maxlength="20" inputmode="numeric" required /></div>
+          <div class="field-group"><label class="field-label" for="nota-emissao">Data de Emissão</label><input class="field-input date-mask" type="text" id="nota-emissao" name="data_emissao" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric" required /></div>
+          <div class="field-group field-group--full"><label class="field-label" for="nota-cliente">Cliente</label><input class="field-input text-mask" type="text" id="nota-cliente" name="cliente_nota" placeholder="Nome do cliente" maxlength="80" required /></div>
+        </div>
+      </form>
+      <footer class="modal-footer"><button class="btn btn-ghost" id="btn-nota-cancelar">Cancelar</button><button class="btn btn-secondary" id="btn-nota-salvar"><i data-lucide="save"></i> Salvar</button><button class="btn btn-primary" id="btn-nota-ok"><i data-lucide="check"></i> OK</button></footer>
+    </div>
+  </div>
+
+  <div id="modal-relatorio" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="relatorio-titulo" hidden>
+    <div class="modal-box modal-box--report">
+      <header class="modal-header report-header"><h2 class="modal-title" id="relatorio-titulo">Carteira - Faturamento - Vendas Financiadas</h2><button class="icon-btn modal-close" id="btn-relatorio-fechar" aria-label="Fechar relatório"><i data-lucide="x"></i></button></header>
+      <div class="modal-body report-body"><div class="report-toolbar"><div class="report-meta"><span id="report-date">Data Atualização: --/--/----</span><span class="report-total-label">TOTAL</span></div><div class="report-actions"><button class="btn btn-ghost btn-sm" id="btn-export-csv"><i data-lucide="file-spreadsheet"></i> CSV</button><button class="btn btn-ghost btn-sm" id="btn-export-print"><i data-lucide="printer"></i> PDF / Imprimir</button></div></div><div class="report-table-wrap"><table class="report-table" id="report-table"><thead><tr><th>Categoria</th><th class="col-currency">Valor</th></tr></thead><tbody id="report-tbody"></tbody><tfoot><tr class="report-total-row"><td>Total Geral</td><td class="col-currency" id="report-total">R$ 0,00</td></tr></tfoot></table></div></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
