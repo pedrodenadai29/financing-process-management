@@ -2,7 +2,7 @@
 
 **Demonstração:** Protótipo web local; configure credenciais fictícias e utilize registros de exemplo.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/processo-financiamento/actions)
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/financing-process-management/actions)
 
 ## Visão geral
 
