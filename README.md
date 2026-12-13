@@ -1,6 +1,6 @@
 # Financing Process Management
 
-[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/processo-financiamento/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/financing-process-management/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
