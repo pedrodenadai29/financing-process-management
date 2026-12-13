@@ -1,6 +1,6 @@
 # Gestão de Processos de Financiamento
 
-**Classificação:** protótipo interno · **Visibilidade:** pública · **Branch principal:** `main`
+**Classificação:** protótipo interno
 
 ## Visão geral
 
@@ -21,7 +21,7 @@ HTML5, CSS3 e JavaScript puro. Persistência local em localStorage. Lucide e fon
 
 ## Requisitos e execução
 
-Requer navegador moderno. Copie `config.example.js` para `config.js` e configure credenciais locais de demonstração. No Windows, execute `iniciar-servidor-facchini-multissistemas.bat`; alternativamente:
+Requer navegador moderno. Copie `config.example.js` para `config.js` e configure credenciais locais de demonstração. No Windows, execute `iniciar-servidor-facchini-multissistemas.bat`; alternativamente, com Python 3 instalado, execute na pasta do projeto:
 
 ```bash
 python -m http.server 8000
