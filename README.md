@@ -1,6 +1,8 @@
 # Gestão de Processos de Financiamento
 
-**Classificação:** protótipo interno
+**Demonstração:** Protótipo web local; configure credenciais fictícias e utilize registros de exemplo.
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/processo-financiamento/actions)
 
 ## Visão geral
 
