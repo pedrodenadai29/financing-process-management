@@ -42,3 +42,7 @@ Os registros são armazenados no localStorage. Não existe API ou banco centrali
 - Incluído `config.example.js` com campos vazios.
 - Scripts injetados do Check Point Zero Phishing, nonce e chave de integração corporativa removidos do HTML. São elementos de inspeção do navegador/rede corporativa, não parte da aplicação.
 - Imagem `Relatório Diretoria.webp` não incluída por poder conter dados financeiros gerenciais.
+
+## Revisão pública de 2026-12-13
+
+A versão atual usa exemplos sintéticos e configuração local nos pontos alterados; relatórios operacionais removidos quando indicado em PUBLICATION_REVIEW.md. SECURITY.md descreve o canal de relato. Os commits antigos não foram reescritos.
