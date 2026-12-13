@@ -1,53 +1,44 @@
-# Gestão de Processos de Financiamento
+# Financing Process Management
 
-**Demonstração:** Protótipo web local; configure credenciais fictícias e utilize registros de exemplo.
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/processo-financiamento/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/processo-financiamento/actions)
+## Overview
 
-## Visão geral
+Local web prototype for tracking sales-financing processes, including Finame, Leasing and CDC, supporting documents and management reporting.
 
-Aplicação web local para registrar e acompanhar processos de financiamento de vendas, com foco em Finame, Leasing e CDC, documentos associados e visão gerencial da carteira.
+## Features
 
-## Funcionalidades
+- Process registration, editing, search, filters, sorting and pagination.
+- Status lifecycle, movement history and associated invoice records.
+- Customer, bank, responsible person, values, dates, PAC and shipping-condition fields.
+- Portfolio, invoicing and financed-sales reports; CSV export, printing and light/dark themes.
 
-- Cadastro, edição, pesquisa, filtros, ordenação e paginação da carteira.
-- Acompanhamento do ciclo por situação e histórico de movimentações.
-- Inclusão, consulta, edição e exclusão de notas fiscais associadas.
-- Registro de dados de cliente, banco, responsável, valores, datas, PAC e condições de envio.
-- Relatório gerencial de carteira, faturamento e vendas financiadas.
-- Exportação CSV, impressão e tema claro/escuro.
+## Visual demonstration
 
-## Tecnologias e arquitetura
+![Financing process — local demonstration](https://raw.githubusercontent.com/pedrodenadai29/pedrodenadai29/f6f7206f326c75eed7453d5fefc416accbfad204/docs/previews/processo-financiamento.jpg)
 
-HTML5, CSS3 e JavaScript puro. Persistência local em localStorage. Lucide e fontes Satoshi/Inter são carregados por CDN. Não há backend ou banco centralizado nesta baseline.
+Reviewed local session with an empty records table.
 
-## Requisitos e execução
+## Technology stack
 
-Requer navegador moderno. Copie `config.example.js` para `config.js` e configure credenciais locais de demonstração. No Windows, execute `iniciar-servidor-facchini-multissistemas.bat`; alternativamente, com Python 3 instalado, execute na pasta do projeto:
+HTML, CSS, vanilla JavaScript, browser localStorage, Lucide and external fonts.
+
+## Installation and usage
+
+Copy `config.example.js` to `config.js` and configure fictional local demonstration credentials. On Windows, use `iniciar-servidor-facchini-multissistemas.bat`; alternatively, with Python 3 installed:
 
 ```bash
 python -m http.server 8000
 ```
 
-Acesse `http://localhost:8000`.
+Open `http://localhost:8000`.
 
-## Configuração de acesso
+## Data, security and limitations
 
-Os valores fixos de usuário/senha da origem foram removidos e externalizados para `config.js`, ignorado pelo Git. A autenticação permanece no navegador; credenciais no cliente podem ser inspecionadas e não constituem autenticação segura.
+Browser-side authentication is not secure server-side access control. Records and attachments remain in localStorage without multi-user synchronization. Do not use real financial or personal records without server-side authentication, authorization, shared persistence, audit and backup. Keep credentials and operational configuration outside Git.
 
-## Dados, segurança e limitações
+## Project documentation
 
-Processos, históricos e anexos ficam no localStorage do navegador e não são sincronizados entre usuários/dispositivos. Não utilize este protótipo para dados financeiros reais ou como sistema multiusuário corporativo sem backend, autenticação/autorização no servidor, persistência compartilhada, auditoria e backup. A imagem de relatório gerencial potencialmente contendo valores financeiros permanece fora do repositório.
+[Project context](PROJECT_CONTEXT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-## Testes e documentação
-
-Consulte `PROJECT_CONTEXT.md`, `CHANGELOG.md` e `docs/ASSETS_EXTERNOS.md`, quando aplicável. A validação em ambiente corporativo deve ser registrada separadamente.
-
-## Estrutura principal
-
-- `index.html`: formulários, painéis e modais.
-- `style.css`: identidade visual e responsividade.
-- `script.js`: processos, status, notas fiscais, relatórios e persistência.
-- `config.example.js`: modelo de configuração.
-- `fundo.jpg`: recurso visual.
-- `Processo Financimento.docx`: documento de referência.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
