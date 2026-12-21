@@ -1,18 +1,43 @@
 # Gestão de Processos de Financiamento
 
+![JavaScript](https://img.shields.io/badge/JavaScript-16324F?style=flat-square) ![HTML](https://img.shields.io/badge/HTML-096B66?style=flat-square) ![localStorage](https://img.shields.io/badge/localStorage-365B89?style=flat-square)
+
 **Demonstração:** Protótipo web local; configure credenciais fictícias e utilize registros de exemplo.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/financing-process-management/actions)
+[English](README.md) · [GitHub Actions](https://github.com/pedrodenadai29/financing-process-management/actions)
 
 ## Visão geral
 
 Aplicação web local para registrar e acompanhar processos de financiamento de vendas, com foco em Finame, Leasing e CDC, documentos associados e visão gerencial da carteira.
+
+## Exemplo ilustrativo
+
+Uma venda pode envolver várias notas. Para explicar uma diferença na carteira, compare os documentos do mesmo processo antes de somar valores.
+
+| Situação | Como interpretar |
+| --- | --- |
+| Processo de R$ 80.000 | Confira a modalidade e o banco responsável. |
+| Notas de R$ 30.000 e R$ 40.000 | Os R$ 10.000 de diferença pedem conferência documental. O valor isolado não comprova atraso. |
+
+## Demonstração visual
+
+![Prévia de Gestão de Processos de Financiamento](https://raw.githubusercontent.com/pedrodenadai29/pedrodenadai29/f6f7206f326c75eed7453d5fefc416accbfad204/docs/previews/processo-financiamento.jpg)
 
 ## Como acompanhar uma venda financiada?
 
 1. Cadastre cliente, banco, modalidade, valor e responsável. Use os filtros para localizar, por exemplo, a carteira de operações de leasing de um banco.
 2. Abra o processo, consulte as movimentações e confira as notas fiscais vinculadas antes de atualizar a situação.
 3. Use a carteira para acompanhar os processos em aberto e o relatório de faturamento para conferir as notas. O valor solicitado e o faturado podem pertencer a momentos diferentes.
+
+## Fluxo de trabalho
+
+```mermaid
+flowchart TD
+    A["Processo"] --> B["Movimentações"]
+    A --> C["Notas fiscais"]
+    B --> D["Carteira"]
+    C --> E["Faturamento"]
+```
 
 **Para explorar o código** · [index.html](index.html)
 
