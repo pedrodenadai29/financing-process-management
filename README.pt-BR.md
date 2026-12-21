@@ -8,6 +8,14 @@
 
 Aplicação web local para registrar e acompanhar processos de financiamento de vendas, com foco em Finame, Leasing e CDC, documentos associados e visão gerencial da carteira.
 
+## Como acompanhar uma venda financiada?
+
+1. Cadastre cliente, banco, modalidade, valor e responsável. Use os filtros para localizar, por exemplo, a carteira de operações de leasing de um banco.
+2. Abra o processo, consulte as movimentações e confira as notas fiscais vinculadas antes de atualizar a situação.
+3. Use a carteira para acompanhar os processos em aberto e o relatório de faturamento para conferir as notas. O valor solicitado e o faturado podem pertencer a momentos diferentes.
+
+**Para explorar o código** · [index.html](index.html)
+
 ## Funcionalidades
 
 - Cadastro, edição, pesquisa, filtros, ordenação e paginação da carteira.
