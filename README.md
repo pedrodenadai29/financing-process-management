@@ -1,16 +1,37 @@
 # Financing Process Management
 
+![JavaScript](https://img.shields.io/badge/JavaScript-16324F?style=flat-square) ![HTML](https://img.shields.io/badge/HTML-096B66?style=flat-square) ![localStorage](https://img.shields.io/badge/localStorage-365B89?style=flat-square)
+
 [Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/financing-process-management/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
 Local web prototype for tracking sales-financing processes, including Finame, Leasing and CDC, supporting documents and management reporting.
 
+## Worked example
+
+One sale can span several invoices. Reconcile documents within the same case before aggregating the portfolio.
+
+| Scenario | How to read it |
+| --- | --- |
+| R$ 80,000 financing case | Check the financing type and bank. |
+| Invoices for R$ 30,000 and R$ 40,000 | Reconcile the R$ 10,000 difference against the case history before interpreting it as overdue. |
+
 ## How does a financed sale progress?
 
 1. Record the customer, bank, financing type, amount and owner. Filter by bank and financing type to review a leasing portfolio, for example.
 2. Open the case and check its movement history and linked invoices before updating its status.
 3. Use the portfolio to follow outstanding cases and the invoicing report to check billing. Requested and invoiced amounts can refer to different stages.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A["Case"] --> B["Status history"]
+    A --> C["Invoices"]
+    B --> D["Portfolio"]
+    C --> E["Billing"]
+```
 
 **Explore the code** · [index.html](index.html)
 
@@ -48,5 +69,3 @@ Browser-side authentication is not secure server-side access control. Records an
 ## Project documentation
 
 [Project context](PROJECT_CONTEXT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
-
-For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
