@@ -6,6 +6,14 @@
 
 Local web prototype for tracking sales-financing processes, including Finame, Leasing and CDC, supporting documents and management reporting.
 
+## How does a financed sale progress?
+
+1. Record the customer, bank, financing type, amount and owner. Filter by bank and financing type to review a leasing portfolio, for example.
+2. Open the case and check its movement history and linked invoices before updating its status.
+3. Use the portfolio to follow outstanding cases and the invoicing report to check billing. Requested and invoiced amounts can refer to different stages.
+
+**Explore the code** · [index.html](index.html)
+
 ## Features
 
 - Process registration, editing, search, filters, sorting and pagination.
@@ -41,4 +49,4 @@ Browser-side authentication is not secure server-side access control. Records an
 
 [Project context](PROJECT_CONTEXT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
+For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
